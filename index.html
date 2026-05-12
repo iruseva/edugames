@@ -6,23 +6,26 @@
   <title>Буквена арена — БГ език с Brawl Stars герои</title>
   <style>
     :root {
-      --bg1:#f7f9ff;
-      --bg2:#eef5ff;
-      --ink:#202942;
-      --muted:#69758d;
-      --card:rgba(255,255,255,.88);
+      --bg1:#f6f8fc;
+      --bg2:#edf2f8;
+      --ink:#1f2937;
+      --muted:#64748b;
+      --soft-ink:#334155;
+      --card:rgba(255,255,255,.9);
       --white:#fff;
-      --blue:#5b7cfa;
-      --blue2:#415ee8;
-      --mint:#32bd98;
-      --pink:#ee6f9d;
-      --orange:#ffb545;
-      --violet:#8b6cff;
-      --red:#f05f70;
-      --green:#2ebf75;
-      --shadow:0 24px 70px rgba(56,78,132,.16);
-      --soft:0 12px 30px rgba(54,78,130,.11);
-      --radius:28px;
+      --accent:#ee6f9d;
+      --accent-strong:#c83f73;
+      --accent-soft:#fff0f6;
+      --success:#14845f;
+      --success-bg:#e7f7f0;
+      --danger:#b33b4e;
+      --danger-bg:#fde8ed;
+      --warm:#b7791f;
+      --warm-bg:#fff7e6;
+      --line:#dbe3ef;
+      --shadow:0 18px 46px rgba(30,41,59,.1);
+      --soft:0 8px 22px rgba(30,41,59,.08);
+      --radius:24px;
     }
 
     * { box-sizing:border-box; }
@@ -32,15 +35,17 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       color:var(--ink);
       background:
-        radial-gradient(circle at 10% 10%, rgba(91,124,250,.18), transparent 27%),
-        radial-gradient(circle at 88% 9%, rgba(50,189,152,.18), transparent 28%),
-        radial-gradient(circle at 78% 88%, rgba(238,111,157,.16), transparent 24%),
+        linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,0) 40%),
         linear-gradient(135deg,var(--bg1),var(--bg2));
       overflow-x:hidden;
     }
 
     button { font:inherit; }
-    .app { width:min(1210px,94vw); margin:0 auto; padding:28px 0 44px; }
+    button:focus-visible {
+      outline:3px solid rgba(238,111,157,.38);
+      outline-offset:3px;
+    }
+    .app { width:min(1210px,94vw); margin:0 auto; padding:26px 0 42px; }
 
     header {
       display:flex;
@@ -52,235 +57,371 @@
 
     .brand { display:flex; gap:15px; align-items:center; }
     .logo {
-      width:64px; height:64px; border-radius:23px;
+      width:58px; height:58px; border-radius:20px;
       display:grid; place-items:center;
-      background:linear-gradient(135deg,var(--blue),var(--mint));
-      color:white; font-size:32px; font-weight:950;
+      background:linear-gradient(135deg,#ee6f9d,#8b6cff);
+      color:white; font-size:29px; font-weight:800;
       box-shadow:var(--soft);
-      transform:rotate(-3deg);
     }
 
-    h1 { margin:0; font-size:clamp(1.55rem,3.2vw,2.55rem); line-height:1.05; letter-spacing:-.045em; }
-    .subtitle { margin:7px 0 0; color:var(--muted); font-weight:650; line-height:1.35; }
+    h1 { margin:0; font-size:2.25rem; line-height:1.08; letter-spacing:0; font-weight:800; }
+    .subtitle { margin:6px 0 0; color:var(--muted); font-weight:600; line-height:1.35; }
     .top-actions { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:10px; }
 
     .chip-btn {
       border:0; border-radius:999px; padding:12px 16px;
       background:rgba(255,255,255,.82);
-      color:#35405d; font-weight:850;
+      color:var(--soft-ink); font-weight:750;
       box-shadow:var(--soft); cursor:pointer;
       transition:transform .2s ease, box-shadow .2s ease;
     }
     .chip-btn:hover { transform:translateY(-2px); box-shadow:var(--shadow); }
 
-    .layout { display:grid; grid-template-columns:1.08fr .92fr; gap:22px; align-items:stretch; }
+    .layout { display:grid; grid-template-columns:minmax(0,1.18fr) minmax(340px,.82fr); gap:22px; align-items:start; }
     .panel {
-      background:var(--card); border:1px solid rgba(255,255,255,.72);
+      background:var(--card); border:1px solid rgba(255,255,255,.84);
       border-radius:var(--radius); box-shadow:var(--shadow);
       backdrop-filter:blur(18px);
     }
 
     .game-card {
-      padding:clamp(22px,3.6vw,34px);
+      padding:clamp(18px,3vw,28px);
       min-height:700px;
       overflow:hidden;
       position:relative;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
     }
-    .game-card::before {
-      content:""; position:absolute; right:-90px; top:-110px;
-      width:260px; height:260px; border-radius:999px;
-      background:rgba(91,124,250,.13);
+
+    .status-panel, .task-panel {
+      position:relative;
+      z-index:1;
+      border:1px solid var(--line);
+      border-radius:22px;
+      background:rgba(255,255,255,.7);
+      box-shadow:0 8px 22px rgba(30,41,59,.05);
     }
-    .game-card::after {
-      content:""; position:absolute; left:-120px; bottom:-120px;
-      width:260px; height:260px; border-radius:999px;
-      background:rgba(50,189,152,.12);
+
+    .status-panel {
+      padding:10px;
+    }
+
+    .task-panel {
+      padding:0;
+      display:flex;
+      flex-direction:column;
+      flex:1;
+      overflow:hidden;
+      background:rgba(255,255,255,.72);
     }
 
     .stats {
-      position:relative; z-index:1;
-      display:grid; grid-template-columns:repeat(5,1fr);
-      gap:10px; margin-bottom:16px;
+      display:grid; grid-template-columns:1.05fr repeat(4,.78fr);
+      gap:8px;
     }
     .stat {
-      border-radius:20px; background:rgba(255,255,255,.73);
-      box-shadow:0 8px 18px rgba(79,98,148,.07);
-      padding:12px 10px; text-align:center;
+      border-radius:14px; background:rgba(255,255,255,.78);
+      border:1px solid rgba(219,227,239,.72);
+      padding:10px 9px; text-align:center;
     }
     .stat span {
       display:block; color:var(--muted);
       text-transform:uppercase; letter-spacing:.05em;
-      font-weight:900; font-size:.72rem;
+      font-weight:750; font-size:.7rem;
     }
-    .stat strong { display:block; font-size:1.25rem; margin-top:2px; letter-spacing:-.03em; }
+    .stat strong { display:block; font-size:1.12rem; margin-top:2px; letter-spacing:0; font-weight:800; }
+    .stat.primary-stat {
+      text-align:left;
+      background:var(--accent-soft);
+      padding-left:14px;
+    }
+    .stat.primary-stat strong { font-size:1.24rem; }
 
+    .progress-area {
+      margin-top:9px;
+    }
+    .progress-meta {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:7px;
+      color:var(--muted);
+      font-size:.76rem;
+      font-weight:750;
+      text-transform:uppercase;
+      letter-spacing:.05em;
+    }
     .progress-wrap {
-      position:relative; z-index:1; height:14px;
-      border-radius:999px; background:rgba(91,124,250,.12);
-      overflow:hidden; margin:8px 0 24px;
+      height:12px;
+      border-radius:999px; background:#e9eef8;
+      overflow:hidden;
     }
     .progress {
       height:100%; width:0%; border-radius:inherit;
-      background:linear-gradient(90deg,var(--mint),var(--blue));
+      background:var(--accent);
       transition:width .35s ease;
     }
 
     .arena {
-      position:relative; z-index:1; min-height:170px;
-      border-radius:30px; padding:18px;
+      min-height:116px;
+      border-radius:0;
+      padding:16px 18px;
       background:
-        linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.34)),
-        linear-gradient(135deg,rgba(91,124,250,.15),rgba(50,189,152,.14));
+        linear-gradient(180deg,rgba(248,250,252,.98),rgba(241,245,249,.78));
       overflow:hidden;
-      display:grid; grid-template-columns:105px 1fr; align-items:center;
-      gap:16px; margin-bottom:23px;
+      display:grid; grid-template-columns:80px 1fr; align-items:center;
+      gap:16px;
+      border:0;
+      border-bottom:1px solid var(--line);
     }
 
     .hero-stage {
-      width:94px; height:94px; border-radius:30px;
+      width:70px; height:70px; border-radius:20px;
       display:grid; place-items:center;
-      background:white; box-shadow:var(--soft);
+      background:white; box-shadow:0 8px 18px rgba(30,41,59,.07);
       position:relative;
-      animation:bob 3.6s ease-in-out infinite;
     }
-    .hero-stage .avatar { font-size:46px; filter:drop-shadow(0 10px 12px rgba(0,0,0,.11)); }
+    .hero-stage .avatar { font-size:38px; filter:drop-shadow(0 10px 12px rgba(0,0,0,.11)); }
     .hero-stage .spark {
       position:absolute; width:18px; height:18px; border-radius:999px;
-      background:linear-gradient(135deg,var(--orange),var(--pink));
-      right:-3px; top:10px; box-shadow:0 6px 12px rgba(238,111,157,.22);
+      background:var(--accent);
+      right:0; top:10px; box-shadow:0 6px 12px rgba(238,111,157,.22);
     }
 
     .speech {
-      border-radius:23px 23px 23px 8px;
-      padding:15px 16px;
+      border-radius:18px;
+      padding:13px 15px;
       background:rgba(255,255,255,.88);
-      box-shadow:0 10px 24px rgba(70,92,150,.1);
-      color:#44516a;
+      box-shadow:0 8px 18px rgba(30,41,59,.06);
+      color:var(--soft-ink);
     }
-    .speech strong { display:block; color:var(--ink); font-size:1.05rem; margin-bottom:4px; }
-    .speech p { margin:0; font-weight:760; line-height:1.34; }
+    .speech strong { display:block; color:var(--ink); font-size:1rem; margin-bottom:4px; font-weight:800; }
+    .speech p { margin:0; font-weight:650; line-height:1.4; }
 
-    @keyframes bob { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-8px) rotate(2deg)} }
+    .task-content {
+      padding:clamp(18px,3vw,28px);
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+    .stage-label {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      font-size:.72rem;
+      font-weight:800;
+      letter-spacing:.07em;
+      text-transform:uppercase;
+    }
+    .stage-label::after {
+      content:"";
+      height:1px;
+      flex:1;
+      background:var(--line);
+    }
 
-    .task { position:relative; z-index:1; text-align:center; }
+    .task {
+      text-align:center;
+      padding:10px clamp(10px,3vw,34px) 2px;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid var(--line);
+    }
     .pill {
       display:inline-flex; align-items:center; gap:8px;
-      padding:9px 14px; border-radius:999px;
-      background:rgba(91,124,250,.1); color:var(--blue2);
-      font-weight:900; margin-bottom:12px;
+      padding:8px 13px; border-radius:999px;
+      background:var(--accent-soft); color:var(--accent-strong);
+      font-weight:800; margin-bottom:12px;
+      font-size:.94rem;
     }
     .question {
       margin:0;
-      font-size:clamp(1.75rem,5.3vw,4rem);
-      line-height:1.06;
-      letter-spacing:-.055em;
+      font-size:2.65rem;
+      line-height:1.12;
+      letter-spacing:0;
+      font-weight:800;
     }
     .word {
-      display:inline-block; padding:7px 10px;
-      border-radius:16px; background:rgba(255,255,255,.72);
-      box-shadow:inset 0 0 0 2px rgba(91,124,250,.08);
+      display:inline-block; padding:5px 9px;
+      border-radius:13px; background:#f8fafc;
+      box-shadow:inset 0 0 0 1px var(--line);
     }
-    .focus-letter { color:var(--pink); position:relative; }
+    .focus-letter { color:var(--accent-strong); position:relative; }
     .focus-letter::after {
       content:""; position:absolute; left:0; right:0; bottom:-3px;
-      height:5px; border-radius:999px; background:rgba(238,111,157,.28);
+      height:4px; border-radius:999px; background:rgba(238,111,157,.3);
     }
     .instruction {
-      max-width:600px; margin:13px auto 0;
-      color:var(--muted); font-weight:750; line-height:1.4;
+      max-width:600px; margin:12px auto 0;
+      color:var(--muted); font-weight:650; line-height:1.45;
     }
 
     .answers {
-      position:relative; z-index:1;
       display:grid; grid-template-columns:repeat(2,1fr);
-      gap:13px; margin:25px 0 16px;
+      gap:12px;
+      margin:0;
+      counter-reset:answer;
     }
     .answer {
-      border:0; border-radius:24px; min-height:82px;
-      padding:17px 12px; background:white; color:var(--ink);
-      box-shadow:var(--soft);
-      font-size:clamp(1.03rem,2.4vw,1.38rem);
-      font-weight:950; cursor:pointer;
+      counter-increment:answer;
+      border:1px solid var(--line); border-radius:16px; min-height:68px;
+      padding:14px 14px 14px 54px; background:white; color:var(--ink);
+      box-shadow:0 7px 18px rgba(30,41,59,.05);
+      font-size:1.18rem;
+      font-weight:800; cursor:pointer;
+      position:relative;
+      text-align:left;
       transition:transform .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
+    }
+    .answer::before {
+      content:counter(answer, upper-alpha);
+      position:absolute;
+      left:14px;
+      top:50%;
+      transform:translateY(-50%);
+      width:28px;
+      height:28px;
+      border-radius:10px;
+      display:grid;
+      place-items:center;
+      background:var(--accent-soft);
+      color:var(--accent-strong);
+      font-size:.82rem;
+      font-weight:800;
     }
     .answer:hover:not(:disabled) { transform:translateY(-3px); box-shadow:var(--shadow); }
     .answer:disabled { cursor:not-allowed; opacity:.86; }
     .answer.removed { opacity:.22; transform:scale(.97); pointer-events:none; }
-    .answer.correct { background:#def9ee; color:#0c7a52; animation:pop .32s ease; }
-    .answer.wrong { background:#ffe1e7; color:#b93449; animation:shake .34s ease; }
+    .answer.correct { background:var(--success-bg); color:var(--success); animation:pop .32s ease; }
+    .answer.wrong { background:var(--danger-bg); color:var(--danger); animation:shake .34s ease; }
 
     .feedback {
-      min-height:36px; text-align:center; color:var(--muted);
-      font-weight:950; font-size:1.05rem; position:relative; z-index:1;
-      margin:4px 0 17px;
+      min-height:46px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:var(--muted);
+      font-weight:750; font-size:.98rem;
+      margin:0;
+      padding:12px 14px;
+      border-radius:16px;
+      background:rgba(255,255,255,.58);
+      border:1px dashed #cbd5e1;
     }
 
     .controls {
-      position:relative; z-index:1;
-      display:flex; justify-content:center; gap:12px; flex-wrap:wrap;
+      display:grid;
+      grid-template-columns:1fr 1.15fr 1fr;
+      gap:10px;
     }
     .btn {
-      border:0; border-radius:18px; padding:14px 18px;
-      font-weight:950; cursor:pointer;
+      border:0; border-radius:14px; padding:13px 14px;
+      font-weight:800; cursor:pointer;
       transition:transform .2s ease, box-shadow .2s ease, opacity .2s ease;
     }
     .btn:hover:not(:disabled) { transform:translateY(-2px); }
     .btn:disabled { cursor:not-allowed; opacity:.55; }
     .primary {
-      color:white; background:linear-gradient(135deg,var(--blue),var(--violet));
-      box-shadow:0 14px 30px rgba(91,124,250,.25);
+      color:white; background:var(--accent);
+      box-shadow:0 10px 22px rgba(238,111,157,.24);
     }
     .secondary {
-      color:#35405d; background:rgba(255,255,255,.88); box-shadow:var(--soft);
+      color:var(--soft-ink); background:rgba(255,255,255,.88); box-shadow:var(--soft);
     }
     .super {
-      color:#513714;
-      background:linear-gradient(135deg,#fff3cf,#ffd680);
-      box-shadow:0 14px 30px rgba(255,181,69,.22);
+      color:var(--warm);
+      background:var(--warm-bg);
+      box-shadow:0 8px 18px rgba(183,121,31,.12);
     }
 
     .side {
-      padding:24px;
-      display:flex; flex-direction:column; gap:16px;
+      padding:14px;
+      display:flex; flex-direction:column; gap:12px;
+      position:sticky;
+      top:18px;
+    }
+    .side-section {
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.52);
+      padding:14px;
+    }
+    .section-head {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:11px;
+    }
+    .section-label {
+      color:var(--muted);
+      font-size:.72rem;
+      font-weight:800;
+      letter-spacing:.07em;
+      text-transform:uppercase;
     }
     .side h2 {
-      margin:0; font-size:1.35rem; letter-spacing:-.03em;
+      margin:3px 0 0; font-size:1.05rem; letter-spacing:0; font-weight:800;
     }
+    .side .subtitle { margin:0; max-width:220px; font-size:.82rem; }
 
-    .mission-grid, .hero-grid { display:grid; gap:11px; }
+    .mission-grid, .hero-grid { display:grid; gap:8px; }
     .mission, .hero-card {
-      border:2px solid transparent; border-radius:22px;
+      border:1px solid var(--line); border-radius:14px;
       background:rgba(255,255,255,.72);
-      padding:14px; text-align:left; cursor:pointer;
+      padding:11px; text-align:left; cursor:pointer;
       transition:transform .2s ease, border-color .2s ease, background .2s ease;
+      box-shadow:0 6px 16px rgba(30,41,59,.04);
     }
     .mission:hover, .hero-card:hover { transform:translateY(-2px); }
     .mission.active, .hero-card.active {
-      border-color:rgba(91,124,250,.56); background:white;
+      border-color:rgba(238,111,157,.58); background:white;
+      box-shadow:0 8px 18px rgba(238,111,157,.13);
     }
-    .mission strong, .hero-card strong { display:block; font-size:1rem; margin-bottom:4px; }
+    .mission strong, .hero-card strong { display:block; font-size:.98rem; margin-bottom:4px; font-weight:800; }
     .mission span, .hero-card span {
-      color:var(--muted); line-height:1.35; font-size:.9rem; font-weight:650;
+      color:var(--muted); line-height:1.35; font-size:.86rem; font-weight:600;
     }
 
-    .hero-grid { grid-template-columns:repeat(2,1fr); }
+    .hero-grid { grid-template-columns:1fr; }
     .hero-card {
-      min-height:104px;
+      min-height:0;
       display:grid;
-      grid-template-columns:44px 1fr;
-      align-items:start;
-      gap:10px;
+      grid-template-columns:40px 1fr;
+      align-items:center;
+      gap:9px;
     }
     .hero-card .mini {
-      width:44px; height:44px; border-radius:16px;
+      width:40px; height:40px; border-radius:14px;
       display:grid; place-items:center; background:white;
-      box-shadow:0 8px 16px rgba(79,98,148,.08);
-      font-size:24px;
+      box-shadow:0 6px 14px rgba(30,41,59,.06);
+      font-size:22px;
     }
+    .mission {
+      display:grid;
+      grid-template-columns:32px 1fr;
+      align-items:center;
+      column-gap:10px;
+    }
+    .mission::before {
+      content:attr(data-step);
+      width:32px;
+      height:32px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      background:var(--accent-soft);
+      color:var(--accent-strong);
+      font-weight:800;
+      font-size:.82rem;
+    }
+    .mission strong, .mission span { grid-column:2; }
 
     .teacher-card {
-      border-radius:24px; padding:18px;
-      background:linear-gradient(135deg,rgba(255,181,71,.17),rgba(255,255,255,.72));
+      background:rgba(255,255,255,.6);
     }
     .teacher-card p {
       margin:8px 0 0; color:var(--muted); font-weight:680; line-height:1.45;
@@ -290,13 +431,13 @@
       display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
     }
     .badge {
-      min-height:84px; border-radius:21px; background:rgba(255,255,255,.62);
+      min-height:76px; border-radius:16px; background:rgba(255,255,255,.62);
       display:grid; place-items:center; text-align:center; padding:10px;
-      color:var(--muted); font-weight:950;
-      box-shadow:0 8px 18px rgba(79,98,148,.06);
+      color:var(--muted); font-weight:800;
+      box-shadow:0 6px 14px rgba(30,41,59,.04);
     }
     .badge.unlocked { background:white; color:var(--ink); animation:pop .38s ease; }
-    .badge .emoji { display:block; font-size:1.72rem; margin-bottom:3px; }
+    .badge .emoji { display:block; font-size:1.45rem; margin-bottom:3px; }
 
     .modal {
       position:fixed; inset:0; display:none; align-items:center; justify-content:center;
@@ -307,7 +448,7 @@
       width:min(700px,96vw); border-radius:30px; background:white;
       box-shadow:0 30px 80px rgba(20,30,60,.26); padding:28px;
     }
-    .modal-card h3 { margin:0 0 12px; font-size:1.45rem; letter-spacing:-.03em; }
+    .modal-card h3 { margin:0 0 12px; font-size:1.45rem; letter-spacing:0; }
     .modal-card p, .modal-card li { color:var(--muted); line-height:1.55; font-weight:680; }
     .modal-card ul { padding-left:20px; }
 
@@ -325,6 +466,7 @@
       font-size:.78rem;
       line-height:1.35;
       font-weight:650;
+      padding:0 5px 2px;
     }
 
     @media (max-width:940px) {
@@ -332,17 +474,30 @@
       .top-actions { justify-content:flex-start; }
       .layout { grid-template-columns:1fr; }
       .game-card { min-height:auto; }
+      .side { position:static; }
+      .question { font-size:2.25rem; }
       .stats { grid-template-columns:repeat(2,1fr); }
       .stat:last-child { grid-column:1 / -1; }
+      .controls { grid-template-columns:1fr; }
     }
     @media (max-width:620px) {
+      .app { width:min(100% - 28px,1210px); padding-top:18px; }
       .brand { align-items:flex-start; }
       .logo { width:54px; height:54px; border-radius:18px; }
+      h1 { font-size:1.62rem; }
+      .subtitle { font-size:.92rem; }
+      .game-card, .side { padding:14px; }
+      .task-panel { padding:0; }
+      .task-content { padding:15px; }
       .arena { grid-template-columns:1fr; text-align:center; }
       .hero-stage { margin:0 auto; }
+      .question { font-size:1.72rem; line-height:1.18; }
+      .instruction { font-size:.92rem; }
       .answers { grid-template-columns:1fr; }
-      .answer { min-height:70px; }
-      .hero-grid, .badges { grid-template-columns:1fr; }
+      .answer { min-height:66px; font-size:1.06rem; }
+      .badges { grid-template-columns:1fr; }
+      .section-head { display:block; }
+      .side .subtitle { max-width:none; margin-top:6px; }
     }
   </style>
 </head>
@@ -364,108 +519,137 @@
 
     <section class="layout">
       <article class="panel game-card" aria-live="polite">
-        <div class="stats">
-          <div class="stat"><span>Герой</span><strong id="heroName">Shelly</strong></div>
-          <div class="stat"><span>Точки</span><strong id="score">0</strong></div>
-          <div class="stat"><span>Ниво</span><strong id="level">1</strong></div>
-          <div class="stat"><span>Серия</span><strong id="streak">0</strong></div>
-          <div class="stat"><span>Въпрос</span><strong><span id="round">1</span>/12</strong></div>
-        </div>
-
-        <div class="progress-wrap" aria-label="Напредък">
-          <div class="progress" id="progress"></div>
-        </div>
-
-        <div class="arena">
-          <div class="hero-stage" aria-hidden="true">
-            <span class="avatar" id="heroAvatar">🌟</span>
-            <span class="spark"></span>
+        <div class="status-panel">
+          <div class="stats">
+            <div class="stat"><span>Герой</span><strong id="heroName">Shelly</strong></div>
+            <div class="stat primary-stat"><span>Точки</span><strong id="score">0</strong></div>
+            <div class="stat"><span>Ниво</span><strong id="level">1</strong></div>
+            <div class="stat"><span>Серия</span><strong id="streak">0</strong></div>
+            <div class="stat"><span>Въпрос</span><strong><span id="round">1</span>/12</strong></div>
           </div>
-          <div class="speech">
-            <strong id="botTitle">Shelly е готова!</strong>
-            <p id="botText">Избери отговор и спечели бонус от героя си.</p>
+
+          <div class="progress-area">
+            <div class="progress-meta">
+              <span>Напредък</span>
+              <span>12 въпроса</span>
+            </div>
+            <div class="progress-wrap" aria-label="Напредък">
+              <div class="progress" id="progress"></div>
+            </div>
           </div>
         </div>
 
-        <div class="task">
-          <div class="pill" id="taskType">🔤 Буквен детектив</div>
-          <h2 class="question" id="question">Коя е буквата?</h2>
-          <p class="instruction" id="instruction">Избери правилния отговор.</p>
-        </div>
+        <div class="task-panel">
+          <div class="arena">
+            <div class="hero-stage" aria-hidden="true">
+              <span class="avatar" id="heroAvatar">🐚</span>
+              <span class="spark"></span>
+            </div>
+            <div class="speech">
+              <strong id="botTitle">Shelly е готова!</strong>
+              <p id="botText">Избери отговор и спечели бонус от героя си.</p>
+            </div>
+          </div>
 
-        <div class="answers" id="answers"></div>
-        <div class="feedback" id="feedback">Събери знания, точки и значки!</div>
+          <div class="task-content">
+            <div class="stage-label">Текуща задача</div>
+            <div class="task">
+              <div class="pill" id="taskType">🔎 Буквен детектив</div>
+              <h2 class="question" id="question">Коя е буквата?</h2>
+              <p class="instruction" id="instruction">Избери правилния отговор.</p>
+            </div>
 
-        <div class="controls">
-          <button class="btn super" id="superBtn">⚡ Супер умение</button>
-          <button class="btn primary" id="nextBtn" disabled>Следващ въпрос</button>
-          <button class="btn secondary" id="restartBtn">Нова игра</button>
+            <div class="stage-label">Избери отговор</div>
+            <div class="answers" id="answers"></div>
+            <div class="feedback" id="feedback">Събери знания, точки и значки!</div>
+
+            <div class="controls">
+              <button class="btn super" id="superBtn">⚡ Супер умение</button>
+              <button class="btn primary" id="nextBtn" disabled>Следващ въпрос</button>
+              <button class="btn secondary" id="restartBtn">Нова игра</button>
+            </div>
+          </div>
         </div>
       </article>
 
       <aside class="panel side">
-        <div>
-          <h2>Избери герой</h2>
-          <p class="subtitle">Героят дава малък бонус, но правилният отговор е най-важен.</p>
-        </div>
-
-        <div class="hero-grid" id="heroes">
-          <button class="hero-card active" data-hero="Shelly">
-            <span class="mini">🌟</span><span><strong>Shelly</strong><span>+2 точки при задачи за гласна/съгласна.</span></span>
-          </button>
-          <button class="hero-card" data-hero="Colt">
-            <span class="mini">🎯</span><span><strong>Colt</strong><span>+5 точки при серия от 3 верни.</span></span>
-          </button>
-          <button class="hero-card" data-hero="Nita">
-            <span class="mini">🐻</span><span><strong>Nita</strong><span>+2 точки при сричкови задачи.</span></span>
-          </button>
-          <button class="hero-card" data-hero="Poco">
-            <span class="mini">🎸</span><span><strong>Poco</strong><span>Веднъж пази серията при грешка.</span></span>
-          </button>
-          <button class="hero-card" data-hero="Jessie">
-            <span class="mini">🔧</span><span><strong>Jessie</strong><span>Супер умението скрива един грешен отговор.</span></span>
-          </button>
-          <button class="hero-card" data-hero="Bull">
-            <span class="mini">🐂</span><span><strong>Bull</strong><span>+10 точки на всеки 4 верни отговора.</span></span>
-          </button>
-        </div>
-
-        <div>
-          <h2>Избери мисия</h2>
-          <p class="subtitle">Задачите са подходящи за второкласници.</p>
-        </div>
-
-        <div class="mission-grid" id="missions">
-          <button class="mission active" data-mode="letters">
-            <strong>🔤 Буквен детектив</strong>
-            <span>Гласни и съгласни звукове.</span>
-          </button>
-          <button class="mission" data-mode="syllables">
-            <strong>👏 Сричков ритъм</strong>
-            <span>Броене на срички в думи.</span>
-          </button>
-          <button class="mission" data-mode="speech">
-            <strong>🧩 Дума в действие</strong>
-            <span>Предмет, признак или действие.</span>
-          </button>
-          <button class="mission" data-mode="capital">
-            <strong>🏙️ Главна буква</strong>
-            <span>Правилно начало на изречение и собствени имена.</span>
-          </button>
-          <button class="mission" data-mode="mixed">
-            <strong>🎲 Голяма арена</strong>
-            <span>Смесени задачи от всички мисии.</span>
-          </button>
-        </div>
-
-        <div class="teacher-card">
-          <h2>Значки</h2>
-          <div class="badges">
-            <div class="badge" id="badge4"><span class="emoji">📘</span>4 верни</div>
-            <div class="badge" id="badge8"><span class="emoji">✏️</span>8 верни</div>
-            <div class="badge" id="badge12"><span class="emoji">🏆</span>12 верни</div>
+        <section class="side-section">
+          <div class="section-head">
+            <div>
+              <span class="section-label">Стъпка 1</span>
+              <h2>Избери герой</h2>
+            </div>
+            <p class="subtitle">Героят дава малък бонус, но правилният отговор е най-важен.</p>
           </div>
-        </div>
+
+          <div class="hero-grid" id="heroes">
+            <button class="hero-card active" data-hero="Shelly" aria-pressed="true">
+              <span class="mini">🐚</span><span><strong>Shelly</strong><span>+2 точки при задачи за гласна/съгласна.</span></span>
+            </button>
+            <button class="hero-card" data-hero="Colt" aria-pressed="false">
+              <span class="mini">🎯</span><span><strong>Colt</strong><span>+5 точки при серия от 3 верни.</span></span>
+            </button>
+            <button class="hero-card" data-hero="Nita" aria-pressed="false">
+              <span class="mini">🧸</span><span><strong>Nita</strong><span>+2 точки при сричкови задачи.</span></span>
+            </button>
+            <button class="hero-card" data-hero="Poco" aria-pressed="false">
+              <span class="mini">🎸</span><span><strong>Poco</strong><span>Веднъж пази серията при грешка.</span></span>
+            </button>
+            <button class="hero-card" data-hero="Jessie" aria-pressed="false">
+              <span class="mini">🔧</span><span><strong>Jessie</strong><span>Супер умението скрива един грешен отговор.</span></span>
+            </button>
+            <button class="hero-card" data-hero="Bull" aria-pressed="false">
+              <span class="mini">🐂</span><span><strong>Bull</strong><span>+10 точки на всеки 4 верни отговора.</span></span>
+            </button>
+          </div>
+        </section>
+
+        <section class="side-section">
+          <div class="section-head">
+            <div>
+              <span class="section-label">Стъпка 2</span>
+              <h2>Избери мисия</h2>
+            </div>
+            <p class="subtitle">Задачите са подходящи за второкласници.</p>
+          </div>
+
+          <div class="mission-grid" id="missions">
+            <button class="mission active" data-mode="letters" data-step="1" aria-pressed="true">
+              <strong>🔎 Буквен детектив</strong>
+              <span>Гласни и съгласни звукове.</span>
+            </button>
+            <button class="mission" data-mode="syllables" data-step="2" aria-pressed="false">
+              <strong>🥁 Сричков ритъм</strong>
+              <span>Броене на срички в думи.</span>
+            </button>
+            <button class="mission" data-mode="speech" data-step="3" aria-pressed="false">
+              <strong>📝 Дума в действие</strong>
+              <span>Предмет, признак или действие.</span>
+            </button>
+            <button class="mission" data-mode="capital" data-step="4" aria-pressed="false">
+              <strong>🔠 Главна буква</strong>
+              <span>Правилно начало на изречение и собствени имена.</span>
+            </button>
+            <button class="mission" data-mode="mixed" data-step="5" aria-pressed="false">
+              <strong>🏟️ Голяма арена</strong>
+              <span>Смесени задачи от всички мисии.</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="side-section teacher-card">
+          <div class="section-head">
+            <div>
+              <span class="section-label">Прогрес</span>
+              <h2>Значки</h2>
+            </div>
+          </div>
+          <div class="badges">
+            <div class="badge" id="badge4"><span class="emoji">🥉</span>4 верни</div>
+            <div class="badge" id="badge8"><span class="emoji">🥈</span>8 верни</div>
+            <div class="badge" id="badge12"><span class="emoji">🥇</span>12 верни</div>
+          </div>
+        </section>
 
         <p class="small-note">Неофициална фен образователна игра. Не използва официални изображения, лога или звуци.</p>
       </aside>
@@ -473,7 +657,7 @@
   </main>
 
   <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
-    <div class="modal-card">
+    <div class="modal-card" tabindex="-1">
       <h3 id="infoTitle">Методическа бележка</h3>
       <p><strong>„Буквена арена“</strong> затвърждава знания по български език за 2. клас чрез кратки задачи, избор на герой и незабавна обратна връзка.</p>
       <ul>
@@ -486,72 +670,16 @@
     </div>
   </div>
 
+  <script src="./game-logic.js"></script>
   <script>
-    const VOWELS = ["а", "ъ", "о", "у", "е", "и", "я", "ю"];
-
-    const words = [
-      "молив", "книга", "училище", "ябълка", "слънце", "куче", "котка", "песен",
-      "река", "гора", "море", "влак", "майка", "герой", "звезда", "хляб",
-      "цвете", "птица", "дете", "топка", "жаба", "риба", "маса", "сняг",
-      "часовник", "прозорец", "градина", "приятел", "чадър", "път"
-    ];
-
-    const speechWords = [
-      { word:"ученик", answer:"дума за предмет", explain:"Назовава човек." },
-      { word:"молив", answer:"дума за предмет", explain:"Назовава предмет." },
-      { word:"котка", answer:"дума за предмет", explain:"Назовава животно." },
-      { word:"зелена", answer:"дума за признак", explain:"Казва каква е." },
-      { word:"весело", answer:"дума за признак", explain:"Описва признак." },
-      { word:"висок", answer:"дума за признак", explain:"Казва какъв е." },
-      { word:"чете", answer:"дума за действие", explain:"Показва какво прави." },
-      { word:"играе", answer:"дума за действие", explain:"Показва действие." },
-      { word:"пее", answer:"дума за действие", explain:"Показва действие." },
-      { word:"пише", answer:"дума за действие", explain:"Показва действие." },
-      { word:"бърз", answer:"дума за признак", explain:"Казва какъв е." },
-      { word:"учител", answer:"дума за предмет", explain:"Назовава човек." }
-    ];
-
-    const capitalTasks = [
-      {
-        prompt:"Кое изречение е написано правилно?",
-        answer:"Мария чете книга.",
-        options:["мария чете книга.","Мария чете книга.","Мария чете Книга.","мария Чете книга."]
-      },
-      {
-        prompt:"Кое изречение е написано правилно?",
-        answer:"Иван живее в София.",
-        options:["Иван живее в София.","иван живее в София.","Иван живее в софия.","иван живее в софия."]
-      },
-      {
-        prompt:"Кое изречение е написано правилно?",
-        answer:"Река Дунав е голяма.",
-        options:["река Дунав е голяма.","Река дунав е голяма.","Река Дунав е голяма.","река дунав е голяма."]
-      },
-      {
-        prompt:"Кое изречение е написано правилно?",
-        answer:"Аз имам куче Рекс.",
-        options:["Аз имам куче Рекс.","аз имам куче Рекс.","Аз имам куче рекс.","аз имам куче рекс."]
-      },
-      {
-        prompt:"Кое изречение е написано правилно?",
-        answer:"Петър отиде във Варна.",
-        options:["петър отиде във Варна.","Петър отиде във варна.","Петър отиде във Варна.","петър отиде във варна."]
-      },
-      {
-        prompt:"Кое изречение е написано правилно?",
-        answer:"Мила рисува цвете.",
-        options:["Мила рисува цвете.","мила рисува цвете.","Мила Рисува цвете.","мила Рисува Цвете."]
-      }
-    ];
-
-    const heroes = {
-      Shelly: { avatar:"🌟", title:"Shelly е готова!", ability:"Гласен заряд", intro:"Получаваш +2 точки при задачи за гласна и съгласна." },
-      Colt: { avatar:"🎯", title:"Colt влиза в арената!", ability:"Точна серия", intro:"При серия от 3 верни получаваш +5 точки." },
-      Nita: { avatar:"🐻", title:"Nita и мечето помагат!", ability:"Сричков мечок", intro:"Получаваш +2 точки при сричкови задачи." },
-      Poco: { avatar:"🎸", title:"Poco пее за кураж!", ability:"Мелодия", intro:"Веднъж в играта грешката няма да прекъсне серията." },
-      Jessie: { avatar:"🔧", title:"Jessie има план!", ability:"Гаечен ключ", intro:"Супер умението скрива един грешен отговор." },
-      Bull: { avatar:"🐂", title:"Bull зарежда силно!", ability:"Силен тласък", intro:"На всеки 4 верни отговора получаваш +10 точки." }
-    };
+    const {
+      calculateBasePoints,
+      calculateHeroBonus,
+      heroes,
+      makeTask,
+      pick,
+      rand
+    } = window.GameLogic;
 
     const state = {
       mode:"letters",
@@ -589,110 +717,22 @@
     const restartBtn = document.getElementById("restartBtn");
     const superBtn = document.getElementById("superBtn");
     const soundBtn = document.getElementById("soundBtn");
+    let sharedAudioContext = null;
+    const activeToneNodes = new Set();
+    const toneVolume = .16;
 
-    function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
-    function pick(arr){ return arr[rand(0,arr.length-1)]; }
-    function shuffle(arr){ return arr.slice().sort(() => Math.random() - .5); }
-
-    function escapeHtml(text) {
-      return String(text)
-        .replaceAll("&","&amp;")
-        .replaceAll("<","&lt;")
-        .replaceAll(">","&gt;")
-        .replaceAll('"',"&quot;")
-        .replaceAll("'","&#039;");
-    }
-
-    function countSyllables(word) {
-      return [...word.toLowerCase()].filter(letter => VOWELS.includes(letter)).length || 1;
-    }
-
-    function highlightedWord(word,index) {
-      return [...word].map((letter,i) => {
-        const safe = escapeHtml(letter);
-        return i === index ? `<span class="focus-letter">${safe}</span>` : safe;
-      }).join("");
-    }
-
-    function makeLetterTask() {
-      const word = pick(words);
-      const letters = [...word];
-      const index = rand(0, letters.length - 1);
-      const letter = letters[index].toLowerCase();
-      const answer = VOWELS.includes(letter) ? "гласна" : "съгласна";
-      return {
-        kind:"letters",
-        type:"🔤 Буквен детектив",
-        questionHtml:`В думата <span class="word">${highlightedWord(word,index)}</span> буквата <span class="focus-letter">${escapeHtml(letters[index])}</span> е...`,
-        instruction:"Определи дали оцветената буква е гласна или съгласна.",
-        answer,
-        explanation: answer === "гласна" ? "Гласните са: а, ъ, о, у, е, и, я, ю." : "Съгласните се произнасят с преграда или шум.",
-        options: shuffle(["гласна","съгласна","сричка","изречение"])
-      };
-    }
-
-    function makeSyllableTask() {
-      const word = pick(words);
-      const answer = countSyllables(word);
-      const choices = new Set([String(answer)]);
-      while (choices.size < 4) choices.add(String(Math.max(1, answer + rand(-2,2))));
-      return {
-        kind:"syllables",
-        type:"👏 Сричков ритъм",
-        questionHtml:`Колко срички има думата <span class="word">${escapeHtml(word)}</span>?`,
-        instruction:"Произнеси думата бавно и пляскай на всяка сричка.",
-        answer:String(answer),
-        explanation:`В думата „${word}“ има ${answer} ${answer === 1 ? "сричка" : "срички"}.`,
-        options: shuffle([...choices])
-      };
-    }
-
-    function makeSpeechTask() {
-      const item = pick(speechWords);
-      return {
-        kind:"speech",
-        type:"🧩 Дума в действие",
-        questionHtml:`Каква дума е <span class="word">${escapeHtml(item.word)}</span>?`,
-        instruction:"Помисли дали думата назовава предмет, признак или действие.",
-        answer:item.answer,
-        explanation:item.explain,
-        options: shuffle(["дума за предмет","дума за признак","дума за действие","изречение"])
-      };
-    }
-
-    function makeCapitalTask() {
-      const task = pick(capitalTasks);
-      return {
-        kind:"capital",
-        type:"🏙️ Главна буква",
-        questionHtml:escapeHtml(task.prompt),
-        instruction:"Началото на изречение и собствените имена се пишат с главна буква.",
-        answer:task.answer,
-        explanation:"Изречението започва с главна буква. Собствените имена също се пишат с главна буква.",
-        options: shuffle(task.options)
-      };
-    }
-
-    function makeTask() {
-      if (state.mode === "letters") return makeLetterTask();
-      if (state.mode === "syllables") return makeSyllableTask();
-      if (state.mode === "speech") return makeSpeechTask();
-      if (state.mode === "capital") return makeCapitalTask();
-      return pick([makeLetterTask, makeSyllableTask, makeSpeechTask, makeCapitalTask])();
-    }
-
-    function renderHero() {
+    function renderHero(botText) {
       const hero = heroes[state.hero];
       heroNameEl.textContent = state.hero;
       heroAvatarEl.textContent = hero.avatar;
       botTitleEl.textContent = hero.title;
-      botTextEl.textContent = hero.intro;
+      botTextEl.textContent = botText || hero.intro;
       superBtn.textContent = `⚡ ${hero.ability}`;
       superBtn.disabled = state.hero !== "Jessie" || state.answered || state.jessieUsedThisRound;
     }
 
-    function renderTask() {
-      const task = makeTask();
+    function renderTask(botText) {
+      const task = makeTask(state.mode);
       state.currentAnswer = String(task.answer);
       state.explanation = task.explanation;
       state.currentTaskKind = task.kind;
@@ -715,28 +755,8 @@
         answersEl.appendChild(button);
       });
 
-      renderHero();
+      renderHero(botText);
       updateStats();
-    }
-
-    function heroBonus() {
-      let bonus = 0;
-      let note = "";
-
-      if (state.hero === "Shelly" && state.currentTaskKind === "letters") {
-        bonus += 2; note = " Бонус от Shelly: +2!";
-      }
-      if (state.hero === "Nita" && state.currentTaskKind === "syllables") {
-        bonus += 2; note = " Бонус от Nita: +2!";
-      }
-      if (state.hero === "Colt" && state.streak >= 3) {
-        bonus += 5; note = " Colt уцели серия: +5!";
-      }
-      if (state.hero === "Bull" && state.correct > 0 && state.correct % 4 === 0) {
-        bonus += 10; note = " Bull направи силен тласък: +10!";
-      }
-
-      return { bonus, note };
     }
 
     function checkAnswer(button, selected) {
@@ -754,13 +774,13 @@
       if (isCorrect) {
         state.correct += 1;
         state.streak += 1;
-        const basePoints = 10 + Math.min(state.streak * 2, 12);
-        const extra = heroBonus();
+        const basePoints = calculateBasePoints(state.streak);
+        const extra = calculateHeroBonus(state.hero, state.currentTaskKind, state.streak, state.correct);
         state.score += basePoints + extra.bonus;
         button.classList.add("correct");
         feedbackEl.textContent = praise() + extra.note;
         botTextEl.textContent = "Точно така! " + state.explanation;
-        playTone(740, .08);
+        playTone(740, .18);
         if (state.streak >= 3) makeConfetti(16);
       } else {
         const savedByPoco = state.hero === "Poco" && !state.pocoUsed;
@@ -768,12 +788,12 @@
           state.pocoUsed = true;
           feedbackEl.textContent = `Почти! Poco запази серията ти. Верният отговор е: ${state.currentAnswer}`;
           botTextEl.textContent = "Мелодията помогна! " + state.explanation;
-          playTone(520, .08);
+          playTone(520, .18);
         } else {
           state.streak = 0;
           feedbackEl.textContent = `Почти! Верният отговор е: ${state.currentAnswer}`;
           botTextEl.textContent = state.explanation;
-          playTone(240, .10);
+          playTone(240, .22);
         }
         button.classList.add("wrong");
       }
@@ -800,16 +820,16 @@
       state.jessieUsedThisRound = true;
       superBtn.disabled = true;
       feedbackEl.textContent = "Jessie скри един грешен отговор! Избери внимателно.";
-      playTone(620, .07);
+      playTone(620, .18);
     }
 
     function praise() {
       return pick([
-        "Браво! Отличен езиков удар! ✨",
-        "Точно! Ти владееш арената! 📘",
-        "Супер отговор! Продължавай! 🌟",
+        "Браво! Отличен езиков удар! ✅",
+        "Точно! Ти владееш арената! 🏟️",
+        "Супер отговор! Продължавай! ⭐",
         "Чудесно! Героят ти празнува! 🎉",
-        "Верно! Българският език е твоя сила! 🔤"
+        "Верно! Българският език е твоя сила! 🔠"
       ]);
     }
 
@@ -833,7 +853,8 @@
       levelEl.textContent = state.level;
       streakEl.textContent = state.streak;
       roundEl.textContent = state.round;
-      progressEl.style.width = `${((state.round - 1) / state.maxRounds) * 100}%`;
+      const answeredRounds = state.answered ? state.round : state.round - 1;
+      progressEl.style.width = `${(answeredRounds / state.maxRounds) * 100}%`;
     }
 
     function nextTask() {
@@ -843,8 +864,7 @@
         return;
       }
       state.round += 1;
-      botTextEl.textContent = botPrompt();
-      renderTask();
+      renderTask(botPrompt());
     }
 
     function endGame() {
@@ -860,7 +880,7 @@
       taskTypeEl.textContent = "🏁 Край на играта";
       questionEl.textContent = `${title} Верни отговори: ${state.correct} от ${state.maxRounds}.`;
       instructionEl.textContent = "Натисни „Нова игра“, за да опиташ пак или избери друга мисия.";
-      feedbackEl.textContent = state.correct === state.maxRounds ? "Перфектен резултат! Златна значка! 🏆" : "Всяка нова игра прави четенето и писането по-лесни.";
+      feedbackEl.textContent = state.correct === state.maxRounds ? "Перфектен резултат! Златна значка! 🥇" : "Всяка нова игра прави четенето и писането по-лесни.";
       botTitleEl.textContent = `${state.hero} приключи мисията!`;
       botTextEl.textContent = "Браво за труда! Най-важното е да мислиш и да обясняваш избора си.";
       makeConfetti(42);
@@ -892,29 +912,83 @@
       }
     }
 
-    function playTone(freq, duration) {
-      if (!state.sound) return;
+    async function getAudioContext() {
       try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
-        const audio = new AudioContext();
+        if (!AudioContext) return null;
+        if (!sharedAudioContext || sharedAudioContext.state === "closed") {
+          sharedAudioContext = new AudioContext();
+        }
+        if (sharedAudioContext.state === "suspended") {
+          await sharedAudioContext.resume();
+        }
+        return sharedAudioContext;
+      } catch(error) {
+        return null;
+      }
+    }
+
+    function closeAudioContext() {
+      activeToneNodes.forEach(({ oscillator, gain }) => {
+        try {
+          oscillator.stop();
+          oscillator.disconnect();
+          gain.disconnect();
+        } catch(error) {}
+      });
+      activeToneNodes.clear();
+      if (!sharedAudioContext || sharedAudioContext.state === "closed") return;
+      sharedAudioContext.close().catch(() => {});
+      sharedAudioContext = null;
+    }
+
+    async function playTone(freq, duration) {
+      if (!state.sound) return;
+      const audio = await getAudioContext();
+      if (!state.sound) return;
+      if (!audio) return;
+      try {
         const oscillator = audio.createOscillator();
         const gain = audio.createGain();
+        const toneNodes = { oscillator, gain };
         oscillator.frequency.value = freq;
-        oscillator.type = "sine";
-        gain.gain.setValueAtTime(.055, audio.currentTime);
+        oscillator.type = "triangle";
+        gain.gain.setValueAtTime(.001, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(toneVolume, audio.currentTime + .015);
         gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + duration);
         oscillator.connect(gain);
         gain.connect(audio.destination);
+        activeToneNodes.add(toneNodes);
+        oscillator.addEventListener("ended", () => {
+          activeToneNodes.delete(toneNodes);
+          try {
+            oscillator.disconnect();
+            gain.disconnect();
+          } catch(error) {}
+        }, { once: true });
         oscillator.start();
         oscillator.stop(audio.currentTime + duration);
       } catch(error) {}
     }
 
+    function renderSoundButton() {
+      soundBtn.textContent = state.sound ? "🔊 Звук: включен" : "🔇 Звук: изключен";
+      soundBtn.setAttribute("aria-pressed", String(state.sound));
+      soundBtn.setAttribute("aria-label", state.sound ? "Изключи звука" : "Включи звука");
+    }
+
+    function setActiveChoice(buttons, activeButton) {
+      buttons.forEach(button => {
+        const isActive = button === activeButton;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
+    }
+
     document.getElementById("heroes").addEventListener("click", event => {
       const button = event.target.closest(".hero-card");
       if (!button) return;
-      document.querySelectorAll(".hero-card").forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
+      setActiveChoice(document.querySelectorAll(".hero-card"), button);
       state.hero = button.dataset.hero;
       restartGame();
     });
@@ -922,8 +996,7 @@
     document.getElementById("missions").addEventListener("click", event => {
       const button = event.target.closest(".mission");
       if (!button) return;
-      document.querySelectorAll(".mission").forEach(item => item.classList.remove("active"));
-      button.classList.add("active");
+      setActiveChoice(document.querySelectorAll(".mission"), button);
       state.mode = button.dataset.mode;
       restartGame();
     });
@@ -934,17 +1007,79 @@
 
     soundBtn.addEventListener("click", () => {
       state.sound = !state.sound;
-      soundBtn.textContent = state.sound ? "🔊 Звук: включен" : "🔇 Звук: изключен";
-      soundBtn.setAttribute("aria-pressed", String(state.sound));
+      renderSoundButton();
+      if (state.sound) {
+        playTone(660, .2);
+      } else {
+        closeAudioContext();
+      }
     });
+
+    window.addEventListener("pagehide", closeAudioContext);
 
     const modal = document.getElementById("infoModal");
-    document.getElementById("openInfo").addEventListener("click", () => modal.classList.add("open"));
-    document.getElementById("closeInfo").addEventListener("click", () => modal.classList.remove("open"));
+    const modalCard = modal.querySelector(".modal-card");
+    const openInfoBtn = document.getElementById("openInfo");
+    const closeInfoBtn = document.getElementById("closeInfo");
+    let previousFocus = null;
+
+    function getModalFocusableElements() {
+      return [...modal.querySelectorAll("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])")]
+        .filter(element => !element.disabled && element.offsetParent !== null);
+    }
+
+    function openModal() {
+      previousFocus = document.activeElement;
+      modal.classList.add("open");
+      closeInfoBtn.focus();
+    }
+
+    function closeModal() {
+      if (!modal.classList.contains("open")) return;
+      modal.classList.remove("open");
+      if (previousFocus && typeof previousFocus.focus === "function") {
+        previousFocus.focus();
+      } else {
+        openInfoBtn.focus();
+      }
+      previousFocus = null;
+    }
+
+    function handleModalKeydown(event) {
+      if (!modal.classList.contains("open")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeModal();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusableElements = getModalFocusableElements();
+      if (!focusableElements.length) {
+        event.preventDefault();
+        modalCard.focus();
+        return;
+      }
+
+      const firstFocusable = focusableElements[0];
+      const lastFocusable = focusableElements[focusableElements.length - 1];
+      if (event.shiftKey && document.activeElement === firstFocusable) {
+        event.preventDefault();
+        lastFocusable.focus();
+      } else if (!event.shiftKey && document.activeElement === lastFocusable) {
+        event.preventDefault();
+        firstFocusable.focus();
+      }
+    }
+
+    openInfoBtn.addEventListener("click", openModal);
+    closeInfoBtn.addEventListener("click", closeModal);
+    document.addEventListener("keydown", handleModalKeydown);
     modal.addEventListener("click", event => {
-      if (event.target === modal) modal.classList.remove("open");
+      if (event.target === modal) closeModal();
     });
 
+    renderSoundButton();
     renderTask();
   </script>
 </body>
